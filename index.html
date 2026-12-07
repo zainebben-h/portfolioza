@@ -5,16 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Zaineb Ben Hmida — Portfolio</title>
 <meta name="description" content="Portfolio de Zaineb Ben Hmida, étudiante en Informatique & Multimédia (ISITCOM), développeuse backend Node.js / Express / MongoDB.">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html { scroll-behavior: smooth; scroll-padding-top: 70px; }
-  body { background: #fff; color: #1a1a1a; font-family: 'DM Sans', Arial, sans-serif; font-size: 16px; line-height: 1.6; }
+  body { background: #f4f1ea; color: #1a1a1a; font-family: 'IBM Plex Sans', Arial, sans-serif; font-size: 16px; line-height: 1.6; }
   a { color: #1a1a1a; }
-  code { font-family: 'JetBrains Mono', monospace; font-size: .9em; }
+  code { font-family: 'IBM Plex Mono', monospace; font-size: .9em; }
   .container { max-width: 860px; margin: 0 auto; padding: 0 24px; }
 
-  nav { position: sticky; top: 0; background: #fff; border-bottom: 1px solid #e5e5e5; z-index: 10; }
+  nav { position: sticky; top: 0; background: #f4f1ea; border-bottom: 1px solid #e2ddd2; z-index: 10; }
   nav .container { display: flex; align-items: center; justify-content: space-between; height: 56px; }
   .logo { font-weight: 700; text-decoration: none; }
   .logo b { font-weight: 700; }
@@ -22,14 +22,14 @@
   .nav-links a { color: #666; text-decoration: none; font-size: 14px; }
   .nav-links a:hover, .nav-links a.active { color: #1a1a1a; }
 
-  header { padding: 72px 0 40px; border-bottom: 1px solid #e5e5e5; }
+  header { padding: 72px 0 40px; border-bottom: 1px solid #e2ddd2; }
   .badge { display: inline-block; font-size: 13px; color: #555; border: 1px solid #ddd; border-radius: 4px; padding: 3px 10px; margin-bottom: 18px; }
   h1 { font-size: 40px; font-weight: 700; line-height: 1.2; }
   h1 span { color: inherit; }
   .subtitle { color: #555; margin-top: 8px; }
   .intro { margin-top: 14px; }
   .cta { display: flex; gap: 10px; margin-top: 26px; flex-wrap: wrap; }
-  .btn { display: inline-block; padding: 9px 18px; border-radius: 6px; font-size: 14px; text-decoration: none; border: 1px solid #1a1a1a; color: #1a1a1a; background: #fff; }
+  .btn { display: inline-block; padding: 9px 18px; border-radius: 6px; font-size: 14px; text-decoration: none; border: 1px solid #1a1a1a; color: #1a1a1a; background: transparent; }
   .btn.primary { background: #1a1a1a; color: #fff; }
   .btn:hover { opacity: .85; }
   .stats-row { display: flex; gap: 36px; margin-top: 36px; }
@@ -44,7 +44,7 @@
 
   /* Projects */
   .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  .project { border: 1px solid #e5e5e5; border-radius: 8px; padding: 22px; }
+  .project { background: #faf8f3; border: 1px solid #e2ddd2; border-radius: 8px; padding: 22px; }
   .project.featured { grid-column: 1 / -1; }
   .featured-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 28px; align-items: center; }
   .p-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
@@ -54,16 +54,16 @@
   .project p, .project li { color: #444; font-size: 15px; }
   .project ul { margin: 10px 0 0 18px; }
   .stack { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
-  .stack span { font-size: 12px; color: #444; background: #f3f3f3; border-radius: 4px; padding: 2px 8px; }
-  .arch-node { border: 1px solid #ddd; border-radius: 6px; padding: 10px 14px; display: flex; justify-content: space-between; gap: 10px; font-size: 14px; }
+  .stack span { font-size: 12px; color: #444; background: #ebe7de; border-radius: 4px; padding: 2px 8px; }
+  .arch-node { background: #f4f1ea; border: 1px solid #e2ddd2; border-radius: 6px; padding: 10px 14px; display: flex; justify-content: space-between; gap: 10px; font-size: 14px; }
   .arch-node b { font-weight: 500; }
   .arch-node small { color: #777; font-size: 12px; }
   .arch-link { height: 18px; margin-left: 24px; border-left: 1px solid #ccc; }
 
   /* Timeline */
-  .timeline { border-left: 2px solid #e5e5e5; padding-left: 22px; margin-left: 4px; }
+  .timeline { border-left: 2px solid #e2ddd2; padding-left: 22px; margin-left: 4px; }
   .t-item { position: relative; padding-bottom: 22px; }
-  .t-item::before { content: ''; position: absolute; left: -28px; top: 8px; width: 10px; height: 10px; border-radius: 50%; background: #fff; border: 2px solid #999; }
+  .t-item::before { content: ''; position: absolute; left: -28px; top: 8px; width: 10px; height: 10px; border-radius: 50%; background: #f4f1ea; border: 2px solid #999; }
   .t-item.next::before { background: #1a1a1a; border-color: #1a1a1a; }
   .t-date { font-size: 13px; color: #777; }
   .t-title { font-weight: 500; }
@@ -71,10 +71,10 @@
 
   /* Certifications */
   .filters { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
-  .filter-btn { background: #fff; border: 1px solid #ddd; color: #444; font: inherit; font-size: 13px; padding: 5px 14px; border-radius: 20px; cursor: pointer; }
+  .filter-btn { background: #faf8f3; border: 1px solid #ddd; color: #444; font: inherit; font-size: 13px; padding: 5px 14px; border-radius: 20px; cursor: pointer; }
   .filter-btn:hover, .filter-btn.active { background: #1a1a1a; border-color: #1a1a1a; color: #fff; }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
-  .card { border: 1px solid #e5e5e5; border-radius: 8px; padding: 18px; }
+  .card { background: #faf8f3; border: 1px solid #e2ddd2; border-radius: 8px; padding: 18px; }
   .card.hidden { display: none; }
   .card-header { display: flex; justify-content: space-between; font-size: 12px; color: #777; margin-bottom: 8px; }
   .org-dot, .card-icon, .card-footer .card-icon { display: none; }
@@ -82,13 +82,13 @@
   .card-title { font-weight: 700; margin: 2px 0 6px; }
   .card-desc { font-size: 14px; color: #555; }
   .card-footer { margin-top: 10px; }
-  .hours-pill { font-size: 12px; color: #555; background: #f3f3f3; border-radius: 4px; padding: 2px 8px; }
+  .hours-pill { font-size: 12px; color: #555; background: #ebe7de; border-radius: 4px; padding: 2px 8px; }
 
   /* Terminal */
   .terminal { border: 1px solid #ddd; border-radius: 8px; overflow: hidden; }
-  .term-bar { padding: 8px 14px; border-bottom: 1px solid #ddd; background: #f7f7f7; font-size: 13px; color: #666; }
+  .term-bar { padding: 8px 14px; border-bottom: 1px solid #ddd; background: #ece8df; font-size: 13px; color: #666; }
   .dot { display: none; }
-  .term-body { background: #fafafa; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.6; padding: 14px 16px; height: 300px; overflow-y: auto; cursor: text; }
+  .term-body { background: #faf8f3; font-family: 'IBM Plex Mono', monospace; font-size: 13px; line-height: 1.6; padding: 14px 16px; height: 300px; overflow-y: auto; cursor: text; }
   .line { white-space: pre-wrap; word-break: break-word; }
   .prompt, .path, .status-ok { color: #1a1a1a; font-weight: 500; }
   .status-warn, .status-err { color: #b42318; }
@@ -98,7 +98,7 @@
   .input-row { display: flex; align-items: center; }
   .input-row input { flex: 1; margin-left: 8px; border: none; outline: none; background: transparent; font: inherit; color: #1a1a1a; }
   .chips { display: flex; gap: 6px; flex-wrap: wrap; padding: 10px 14px; border-top: 1px solid #ddd; }
-  .chip { font-family: 'JetBrains Mono', monospace; font-size: 12px; background: #fff; border: 1px solid #ddd; border-radius: 4px; padding: 3px 8px; cursor: pointer; color: #444; }
+  .chip { font-family: 'IBM Plex Mono', monospace; font-size: 12px; background: #faf8f3; border: 1px solid #ddd; border-radius: 4px; padding: 3px 8px; cursor: pointer; color: #444; }
   .chip:hover { border-color: #1a1a1a; }
   .chip .m { margin-right: 4px; color: #888; }
 
@@ -109,7 +109,7 @@
   .langs { display: flex; gap: 18px; margin-top: 18px; color: #555; font-size: 14px; flex-wrap: wrap; }
   .langs b { color: #1a1a1a; font-weight: 500; }
 
-  footer { border-top: 1px solid #e5e5e5; padding: 24px 0; color: #777; font-size: 13px; text-align: center; }
+  footer { border-top: 1px solid #e2ddd2; padding: 24px 0; color: #777; font-size: 13px; text-align: center; }
   footer a { color: #555; }
 
   .reveal { opacity: 1; }
