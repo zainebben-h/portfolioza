@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Zaineb Ben Hmida — Développeuse Backend</title>
+<title>Zaineb Ben Hmida — Portfolio</title>
 <meta name="description" content="Portfolio de Zaineb Ben Hmida, étudiante en Informatique & Multimédia (ISITCOM), développeuse backend Node.js / Express / MongoDB.">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -74,9 +74,9 @@
 
   .badge {
     display: inline-flex; align-items: center; gap: 8px;
-    background: rgba(52,211,153,0.08);
-    border: 1px solid rgba(52,211,153,0.25);
-    color: var(--ok);
+    background: rgba(79,142,247,0.1);
+    border: 1px solid rgba(79,142,247,0.25);
+    color: var(--accent);
     font-size: 12px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase;
     padding: 6px 16px; border-radius: 20px; margin-bottom: 24px;
     animation: fadeUp 0.6s ease both;
@@ -95,6 +95,7 @@
   }
 
   .subtitle { margin-top: 16px; color: var(--muted); font-size: 16px; font-weight: 300; animation: fadeUp 0.6s 0.2s ease both; }
+  .intro { margin-top: 18px; color: var(--text); font-size: 16px; animation: fadeUp 0.6s 0.25s ease both; }
   .role { margin-top: 14px; font-family: var(--mono); font-size: 15px; color: var(--text); min-height: 22px; animation: fadeUp 0.6s 0.25s ease both; }
   .role .caret { display: inline-block; width: 8px; height: 17px; background: var(--accent); vertical-align: -3px; margin-left: 2px; animation: blink 1s steps(1) infinite; }
 
@@ -104,8 +105,8 @@
     padding: 11px 22px; border-radius: 12px; font-size: 14px; font-weight: 500;
     text-decoration: none; transition: transform .2s, box-shadow .2s, background .2s;
   }
-  .btn.primary { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; }
-  .btn.primary:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(79,142,247,.3); }
+  .btn.primary { background: var(--accent); color: #fff; }
+  .btn.primary:hover { background: #3f7ee6; }
   .btn.ghost { border: 1px solid var(--border); color: var(--text); background: var(--card); }
   .btn.ghost:hover { border-color: rgba(79,142,247,.4); }
   .btn svg { width: 16px; height: 16px; fill: currentColor; }
@@ -201,12 +202,9 @@
   .arch-node small { font-family: var(--mono); font-size: 11px; color: var(--muted); }
   .arch-node.api { border-color: rgba(79,142,247,.35); background: rgba(79,142,247,.06); }
   .arch-node.db { border-color: rgba(3,239,98,.25); background: rgba(3,239,98,.04); }
-  .arch-link { position: relative; height: 34px; margin-left: 28px; border-left: 1px dashed rgba(167,139,250,.5); }
+  .arch-link { height: 22px; margin-left: 28px; border-left: 1px solid var(--border); }
   .arch-link span { position: absolute; left: 12px; top: 8px; font-family: var(--mono); font-size: 10.5px; color: var(--accent2); }
-  .arch-link::after {
-    content: ''; position: absolute; left: -4px; top: 0; width: 7px; height: 7px; border-radius: 50%;
-    background: var(--accent2); box-shadow: 0 0 10px var(--accent2); animation: flow 2.2s linear infinite;
-  }
+
 
   /* ---------- Timeline ---------- */
   .timeline { position: relative; margin-left: 8px; padding-left: 34px; border-left: 1px solid rgba(79,142,247,.25); }
@@ -261,8 +259,8 @@
   /* ---------- Contact ---------- */
   .contact-box {
     margin: 30px 0 80px; text-align: center; padding: 56px 28px; border-radius: 20px;
-    border: 1px solid rgba(79,142,247,.2);
-    background: radial-gradient(ellipse at top, rgba(79,142,247,.10), transparent 60%), var(--card);
+    border: 1px solid var(--border);
+    background: var(--card);
   }
   .contact-box h2 { font-family: 'Playfair Display', serif; font-size: clamp(26px, 4vw, 38px); }
   .contact-box p { color: var(--muted); margin: 12px auto 0; max-width: 520px; line-height: 1.6; }
@@ -300,10 +298,10 @@
   <div class="container">
     <a href="#top" class="logo">~/<b>zaineb</b></a>
     <div class="nav-links">
-      <a href="#api">API</a>
       <a href="#projets">Projets</a>
       <a href="#parcours">Parcours</a>
       <a href="#certifications">Certifications</a>
+      <a href="#api">Terminal</a>
       <a href="#contact">Contact</a>
     </div>
   </div>
@@ -311,91 +309,49 @@
 
 <div class="container" id="top">
   <header>
-    <div class="badge"><span class="pulse"></span>Disponible pour un stage PFE</div>
+    <div class="badge">À la recherche d'un stage PFE</div>
     <h1>Zaineb <span>Ben Hmida</span></h1>
     <p class="subtitle">Étudiante en 3<sup>e</sup> année — Licence Informatique &amp; Multimédia · ISITCOM</p>
-    <p class="role" aria-live="polite"><span id="role"></span><span class="caret"></span></p>
+    <p class="intro">Je développe surtout côté backend, avec Node.js, Express et MongoDB.</p>
     <div class="cta">
-      <a class="btn primary" href="#api">
-        <svg viewBox="0 0 24 24"><path d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm1.7 3.3-1.4 1.4L6.6 12l-2.3 2.3 1.4 1.4L9.4 12 5.7 8.3zM11 15h6v-2h-6v2z"/></svg>
-        Interroger mon API
+      <a class="btn primary" href="#projets">Voir mes projets</a>
+      <a class="btn ghost" href="https://github.com/zainebben-h" target="_blank" rel="noopener">GitHub
       </a>
-      <a class="btn ghost" href="https://github.com/zainebben-h" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .6 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>
-        GitHub
-      </a>
-      <a class="btn ghost" href="mailto:zainebbenhmida26@gmail.com">
-        <svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
-        Me contacter
+      <a class="btn ghost" href="mailto:zainebbenhmida26@gmail.com">Contact
       </a>
     </div>
     <div class="stats-row">
       <div class="stat"><div class="stat-number grad">3</div><div class="stat-label">Projets</div></div>
       <div class="stat"><div class="stat-number grad">8</div><div class="stat-label">Certificats</div></div>
-      <div class="stat"><div class="stat-number grad">1</div><div class="stat-label">Stage en entreprise</div></div>
-      <div class="stat"><div class="stat-number grad">3</div><div class="stat-label">Langues</div></div>
+      <div class="stat"><div class="stat-number grad">1</div><div class="stat-label">Stage</div></div>
     </div>
   </header>
-
-  <!-- ================= API TERMINAL ================= -->
-  <section id="api" class="reveal">
-    <div class="section-head">
-      <div class="eyebrow">// 01 — API</div>
-      <h2>Mon CV, sous forme d'<span class="grad">API REST</span></h2>
-      <p>Je suis développeuse backend : alors plutôt qu'un long texte, interrogez-moi comme une API. Tapez une commande ou cliquez sur une route ci-dessous. Essayez <code>help</code>.</p>
-    </div>
-
-    <div class="terminal">
-      <div class="term-bar">
-        <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
-        <span class="term-title">zaineb@api — bash — 80×24</span>
-      </div>
-      <div class="term-body" id="term">
-        <div id="out"></div>
-        <div class="input-row">
-          <span class="prompt">zaineb@api</span><span class="dim">:</span><span class="path">~</span><span class="dim">$</span>
-          <input id="cmd" type="text" autocomplete="off" spellcheck="false" aria-label="Commande du terminal" placeholder="GET /zaineb">
-        </div>
-      </div>
-      <div class="chips" id="chips">
-        <button class="chip" data-cmd="GET /zaineb"><span class="m">GET</span>/zaineb</button>
-        <button class="chip" data-cmd="GET /zaineb/skills"><span class="m">GET</span>/skills</button>
-        <button class="chip" data-cmd="GET /zaineb/projects"><span class="m">GET</span>/projects</button>
-        <button class="chip" data-cmd="GET /zaineb/experience"><span class="m">GET</span>/experience</button>
-        <button class="chip" data-cmd="GET /zaineb/contact"><span class="m">GET</span>/contact</button>
-        <button class="chip" data-cmd="POST /zaineb/hire"><span class="m" style="color:var(--warn)">POST</span>/hire</button>
-      </div>
-    </div>
-  </section>
 
   <!-- ================= PROJECTS ================= -->
   <section id="projets" class="reveal">
     <div class="section-head">
-      <div class="eyebrow">// 02 — Projets</div>
-      <h2>Ce que j'ai <span class="grad">construit</span></h2>
-      <p>Des projets concrets, du backend sécurisé à l'application desktop, en passant par l'IA.</p>
+      <h2>Projets</h2>
     </div>
 
     <div class="projects">
       <article class="project featured">
         <div class="featured-grid">
           <div>
-            <div class="p-top"><span class="p-kind">Full-stack · Projet phare</span><span class="p-state live">Réalisé</span></div>
+            <div class="p-top"><span class="p-kind">Full-stack</span><span class="p-state live">Réalisé</span></div>
             <h3>MatchPro</h3>
             <p>Plateforme de mise en relation entre étudiants et offres d'emploi / entreprises.</p>
             <ul>
-              <li>API REST complète avec Express et relations Mongoose (<code>populate</code>)</li>
-              <li>Authentification JWT + hachage des mots de passe avec bcryptjs</li>
-              <li>Algorithme de matching par compétences entre profils et offres</li>
-              <li>Gestion de l'authentification côté frontend et refonte de l'interface</li>
+              <li>API REST avec Express et MongoDB</li>
+              <li>Connexion sécurisée avec JWT et bcryptjs</li>
+              <li>Matching entre les compétences des étudiants et les offres</li>
             </ul>
             <div class="stack"><span>Node.js</span><span>Express</span><span>MongoDB Atlas</span><span>Mongoose</span><span>JWT</span><span>bcryptjs</span><span>Bootstrap 5</span><span>JavaScript</span></div>
           </div>
           <div class="arch" aria-label="Architecture de MatchPro">
             <div class="arch-node"><b>Interface web</b><small>Bootstrap 5 · JS vanilla</small></div>
-            <div class="arch-link"><span>fetch() + Bearer token</span></div>
+            <div class="arch-link"></div>
             <div class="arch-node api"><b>API REST</b><small>Express · middleware JWT</small></div>
-            <div class="arch-link"><span>Mongoose · populate()</span></div>
+            <div class="arch-link"></div>
             <div class="arch-node db"><b>Base de données</b><small>MongoDB Atlas</small></div>
           </div>
         </div>
@@ -404,15 +360,15 @@
       <article class="project">
         <div class="p-top"><span class="p-kind">Web · IA</span><span class="p-state wip">En cours</span></div>
         <h3>StoryMap</h3>
-        <p>Application web de récits interactifs à embranchements : le lecteur choisit la suite de l'histoire et l'IA génère de nouveaux chemins. Piste de projet de fin d'études.</p>
-        <div class="stack"><span>Web</span><span>IA générative</span><span>Arbre de récits</span></div>
+        <p>Application web d'histoires interactives : le lecteur choisit la suite et l'IA propose de nouveaux chemins.</p>
+        <div class="stack"><span>Web</span><span>IA</span></div>
       </article>
 
       <article class="project">
         <div class="p-top"><span class="p-kind">Desktop · Java</span><span class="p-state live">Réalisé</span></div>
         <h3>Gestion d'étudiants</h3>
-        <p>Application desktop structurée en couches selon le modèle MVC, avec traitements en threads séparés pour garder l'interface réactive (EDT).</p>
-        <div class="stack"><span>Java</span><span>Swing</span><span>MVC</span><span>Concurrence</span></div>
+        <p>Application desktop en Java Swing, organisée selon le modèle MVC.</p>
+        <div class="stack"><span>Java</span><span>Swing</span><span>MVC</span></div>
       </article>
     </div>
   </section>
@@ -420,34 +376,33 @@
   <!-- ================= TIMELINE ================= -->
   <section id="parcours" class="reveal">
     <div class="section-head">
-      <div class="eyebrow">// 03 — Parcours</div>
-      <h2>Mon <span class="grad">parcours</span></h2>
+      <h2>Parcours</h2>
     </div>
     <div class="timeline">
       <div class="t-item next">
         <div class="t-date">Prochaine étape</div>
-        <div class="t-title">Stage de fin d'études — développement backend / web</div>
-        <div class="t-desc">À la recherche d'un PFE pour concevoir des API et des plateformes web en conditions réelles.</div>
+        <div class="t-title">Stage de fin d'études (en recherche)</div>
+        
       </div>
       <div class="t-item">
         <div class="t-date">Juin 2026</div>
         <div class="t-title">Stagiaire — Service informatique · Leoni Wiring Systems</div>
-        <div class="t-desc">Câblage structuré et installation réseau ; découverte de l'infrastructure IT d'un site industriel et du travail en équipe technique.</div>
+        <div class="t-desc">Câblage et installation réseau, travail en équipe.</div>
       </div>
       <div class="t-item">
         <div class="t-date">Avril 2026</div>
         <div class="t-title">ISITCOM Google Club — Backend &amp; React</div>
-        <div class="t-desc">Deux workshops : développement backend (architecture API) et fondamentaux de React.</div>
+        
       </div>
       <div class="t-item">
         <div class="t-date">Février — Mai 2025</div>
         <div class="t-title">6 certifications DataCamp</div>
-        <div class="t-desc">Python, SQL, R et Data Engineering — 22 heures de formation.</div>
+        <div class="t-desc">Python, SQL, R, Data Engineering.</div>
       </div>
       <div class="t-item">
         <div class="t-date">2024 — aujourd'hui</div>
         <div class="t-title">Licence Informatique &amp; Multimédia · ISITCOM, Hammam Sousse</div>
-        <div class="t-desc">IA &amp; Machine Learning, traitement d'image et compression, Java avancé, développement web.</div>
+        
       </div>
       <div class="t-item">
         <div class="t-date">2024</div>
@@ -459,9 +414,8 @@
   <!-- ================= CERTIFICATIONS ================= -->
   <section id="certifications" class="reveal">
     <div class="section-head">
-      <div class="eyebrow">// 04 — Certifications</div>
-      <h2>Certifications <span class="grad">&amp; formations</span></h2>
-      <p>8 certificats · 2 organismes · 22 h de formation DataCamp + 2 workshops.</p>
+      <h2>Certifications</h2>
+      <p>6 cours DataCamp (22 h) et 2 workshops ISITCOM Google Club.</p>
     </div>
 
     <div class="filters">
@@ -533,12 +487,40 @@
     </div>
   </section>
 
+  <!-- ================= API TERMINAL ================= -->
+  <section id="api" class="reveal">
+    <div class="section-head">
+      <h2>Mini-terminal</h2>
+      <p>Un petit clin d'œil au backend : tapez une commande (ou cliquez dessous) pour voir mes infos en JSON.</p>
+    </div>
+
+    <div class="terminal">
+      <div class="term-bar">
+        <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+        <span class="term-title">terminal</span>
+      </div>
+      <div class="term-body" id="term">
+        <div id="out"></div>
+        <div class="input-row">
+          <span class="prompt">zaineb@api</span><span class="dim">:</span><span class="path">~</span><span class="dim">$</span>
+          <input id="cmd" type="text" autocomplete="off" spellcheck="false" aria-label="Commande du terminal" placeholder="GET /zaineb">
+        </div>
+      </div>
+      <div class="chips" id="chips">
+        <button class="chip" data-cmd="GET /zaineb"><span class="m">GET</span>/zaineb</button>
+        <button class="chip" data-cmd="GET /zaineb/skills"><span class="m">GET</span>/skills</button>
+        <button class="chip" data-cmd="GET /zaineb/projects"><span class="m">GET</span>/projects</button>
+        <button class="chip" data-cmd="GET /zaineb/experience"><span class="m">GET</span>/experience</button>
+        <button class="chip" data-cmd="GET /zaineb/contact"><span class="m">GET</span>/contact</button>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= CONTACT ================= -->
   <section id="contact" class="reveal">
     <div class="contact-box">
-      <div class="eyebrow">// 05 — Contact</div>
-      <h2 style="margin-top:8px">Travaillons <span class="grad">ensemble</span></h2>
-      <p>Je cherche un stage de fin d'études en développement backend / web. Une offre, une question, un projet ? Écrivez-moi.</p>
+      <h2>Contact</h2>
+      <p>Je cherche un stage de fin d'études en développement web / backend. N'hésitez pas à m'écrire.</p>
       <div class="cta">
         <a class="btn primary" href="mailto:zainebbenhmida26@gmail.com">zainebbenhmida26@gmail.com</a>
         <a class="btn ghost" href="https://github.com/zainebben-h" target="_blank" rel="noopener">github.com/zainebben-h</a>
@@ -569,22 +551,7 @@
     });
   }
 
-  /* ---------- Typing role in hero ---------- */
-  const roles = ['Développeuse backend · Node.js / Express', 'API REST · JWT · MongoDB', 'Curieuse d\'IA et de données'];
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  (function typeRoles() {
-    const el = document.getElementById('role');
-    if (reduce) { el.textContent = roles[0]; return; }
-    let r = 0, i = 0, del = false;
-    (function tick() {
-      const word = roles[r];
-      el.textContent = word.slice(0, i);
-      if (!del && i < word.length) { i++; setTimeout(tick, 55); }
-      else if (!del) { del = true; setTimeout(tick, 1800); }
-      else if (i > 0) { i--; setTimeout(tick, 25); }
-      else { del = false; r = (r + 1) % roles.length; setTimeout(tick, 300); }
-    })();
-  })();
 
   /* ---------- Scroll reveal + active nav ---------- */
   const io = new IntersectionObserver(entries => {
@@ -608,7 +575,6 @@
       role: 'Développeuse backend (étudiante)',
       education: 'Licence Informatique & Multimédia — ISITCOM, 3e année',
       location: 'Tunisie',
-      status: 'open_to_work',
       looking_for: 'Stage PFE — développement backend / web',
       languages: ['arabe', 'anglais', 'français'],
       links: { github: 'https://github.com/zainebben-h' }
@@ -617,8 +583,7 @@
       backend: ['Node.js', 'Express.js', 'API REST', 'JWT', 'bcryptjs'],
       databases: ['MongoDB Atlas', 'Mongoose', 'SQL'],
       frontend: ['JavaScript', 'HTML/CSS', 'Bootstrap 5', 'React'],
-      other: ['Java (Swing, MVC)', 'Python', 'Git & GitHub', 'Postman'],
-      learning_now: ['IA générative', 'tableaux de bord']
+      other: ['Java (Swing, MVC)', 'Python', 'Git & GitHub', 'Postman']
     },
     '/zaineb/projects': [
       { id: 1, name: 'MatchPro', type: 'full-stack', status: 'done',
@@ -635,8 +600,7 @@
     ],
     '/zaineb/contact': {
       email: 'zainebbenhmida26@gmail.com',
-      github: 'https://github.com/zainebben-h',
-      response_time: '< 24h'
+      github: 'https://github.com/zainebben-h'
     }
   };
 
@@ -691,8 +655,7 @@
     '  <span class="status-ok">GET</span>  /zaineb/projects     projets',
     '  <span class="status-ok">GET</span>  /zaineb/experience   expérience',
     '  <span class="status-ok">GET</span>  /zaineb/contact      contact',
-    '  <span class="status-warn">POST</span> /zaineb/hire         ✨',
-    '<span class="dim">Autres : help, clear, whoami, ls. Astuce : ↑ / ↓ pour l\'historique.</span>'
+    '<span class="dim">Autres : help, clear</span>'
   ].join('\n');
 
   let queue = Promise.resolve();
@@ -708,9 +671,6 @@
 
     if (lower === 'clear' || lower === 'cls') { out.innerHTML = ''; busy = false; return; }
     if (lower === 'help') { await printLines(HELP); print(' '); busy = false; return; }
-    if (lower === 'whoami') { print('zaineb — développeuse backend en devenir 👩‍💻'); print(' '); busy = false; return; }
-    if (lower === 'ls') { print('<span class="path">skills/  projects/  experience/  contact/</span>'); print(' '); busy = false; return; }
-    if (lower.startsWith('sudo')) { print('<span class="status-err">zaineb n\'est pas dans le fichier sudoers. Cet incident sera signalé. 😄</span>'); print(' '); busy = false; return; }
 
     let [method, path] = cmd.split(/\s+/);
     if (!path) { path = method; method = 'GET'; }
@@ -720,26 +680,15 @@
     if (path === '/' ) path = '/zaineb';
     if (!path.startsWith('/zaineb')) path = '/zaineb' + path;
 
-    const ms = Math.floor(18 + Math.random() * 40);
-    print('<span class="dim">…</span>');
-    if (!reduce) await new Promise(r => setTimeout(r, 260));
-    out.lastChild.remove();
 
-    if (method === 'POST' && path === '/zaineb/hire') {
-      print(`<span class="status-ok">HTTP/1.1 201 Created</span>  <span class="dim">· ${ms} ms</span>`);
-      await printLines(highlight({
-        message: 'Excellente décision ! 🎉',
-        next_step: 'Envoyez-moi votre offre de stage par email',
-        email: 'zainebbenhmida26@gmail.com'
-      }));
-    } else if (method !== 'GET') {
-      print(`<span class="status-err">HTTP/1.1 405 Method Not Allowed</span>  <span class="dim">· ${ms} ms</span>`);
+    if (method !== 'GET') {
+      print(`<span class="status-err">HTTP/1.1 405 Method Not Allowed</span>`);
       await printLines(highlight({ error: `${method} non autorisé sur ${path}`, hint: 'essayez GET, ou tapez help' }));
     } else if (DATA[path]) {
-      print(`<span class="status-ok">HTTP/1.1 200 OK</span>  <span class="dim">· application/json · ${ms} ms</span>`);
+      print(`<span class="status-ok">HTTP/1.1 200 OK</span>`);
       await printLines(highlight(DATA[path]));
     } else {
-      print(`<span class="status-err">HTTP/1.1 404 Not Found</span>  <span class="dim">· ${ms} ms</span>`);
+      print(`<span class="status-err">HTTP/1.1 404 Not Found</span>`);
       await printLines(highlight({ error: `Route ${path} introuvable`, hint: 'tapez help pour voir les routes' }));
     }
     print(' ');
@@ -757,12 +706,8 @@
   });
 
   // Greeting + first request when the terminal comes into view
-  print('<span class="dim">Bienvenue sur l\'API de Zaineb (v1.0). Tapez </span><span class="status-ok">help</span><span class="dim"> pour commencer.</span>');
+  print('<span class="dim">Tapez </span><span class="status-ok">help</span><span class="dim"> pour voir les commandes.</span>');
   print(' ');
-  let greeted = false;
-  new IntersectionObserver((entries, obs) => {
-    if (entries[0].isIntersecting && !greeted) { greeted = true; obs.disconnect(); setTimeout(() => run('GET /zaineb'), 400); }
-  }, { threshold: 0.4 }).observe(term);
 </script>
 
 </body>
