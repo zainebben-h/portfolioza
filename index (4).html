@@ -3,8 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Zaineb Ben Hmida — Certifications</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<title>Zaineb Ben Hmida — Développeuse Backend</title>
+<meta name="description" content="Portfolio de Zaineb Ben Hmida, étudiante en Informatique & Multimédia (ISITCOM), développeuse backend Node.js / Express / MongoDB.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #0a0a0f;
@@ -17,9 +18,14 @@
     --muted: #7b7b8f;
     --dc: #03ef62;
     --google: #4285f4;
+    --ok: #34d399;
+    --warn: #fbbf24;
+    --err: #f87171;
+    --mono: 'JetBrains Mono', ui-monospace, monospace;
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
 
   body {
     background: var(--bg);
@@ -29,7 +35,6 @@
     overflow-x: hidden;
   }
 
-  /* Background grid */
   body::before {
     content: '';
     position: fixed;
@@ -42,303 +47,248 @@
     z-index: 0;
   }
 
-  .glow {
-    position: fixed;
-    width: 600px;
-    height: 600px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(79,142,247,0.07) 0%, transparent 70%);
-    top: -200px;
-    right: -200px;
-    pointer-events: none;
-    z-index: 0;
-  }
-  .glow2 {
-    position: fixed;
-    width: 400px;
-    height: 400px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(167,139,250,0.06) 0%, transparent 70%);
-    bottom: -100px;
-    left: -100px;
-    pointer-events: none;
-    z-index: 0;
-  }
+  .glow, .glow2 { position: fixed; border-radius: 50%; pointer-events: none; z-index: 0; }
+  .glow  { width: 600px; height: 600px; top: -200px; right: -200px;
+           background: radial-gradient(circle, rgba(79,142,247,0.07) 0%, transparent 70%); }
+  .glow2 { width: 400px; height: 400px; bottom: -100px; left: -100px;
+           background: radial-gradient(circle, rgba(167,139,250,0.06) 0%, transparent 70%); }
 
-  .container {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 0 32px;
-    position: relative;
-    z-index: 1;
-  }
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 32px; position: relative; z-index: 1; }
 
-  /* Header */
-  header {
-    padding: 80px 0 60px;
-    text-align: center;
+  /* ---------- Nav ---------- */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(10,10,15,0.75);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
   }
+  nav .container { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .logo { font-family: var(--mono); font-size: 14px; color: var(--text); text-decoration: none; }
+  .logo b { color: var(--accent); font-weight: 500; }
+  .nav-links { display: flex; gap: 26px; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; transition: color .2s; }
+  .nav-links a:hover, .nav-links a.active { color: var(--text); }
+
+  /* ---------- Hero ---------- */
+  header { padding: 80px 0 40px; text-align: center; }
 
   .badge {
-    display: inline-block;
-    background: rgba(79,142,247,0.1);
-    border: 1px solid rgba(79,142,247,0.25);
-    color: var(--accent);
-    font-size: 12px;
-    font-weight: 500;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    padding: 6px 16px;
-    border-radius: 20px;
-    margin-bottom: 24px;
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(52,211,153,0.08);
+    border: 1px solid rgba(52,211,153,0.25);
+    color: var(--ok);
+    font-size: 12px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase;
+    padding: 6px 16px; border-radius: 20px; margin-bottom: 24px;
     animation: fadeUp 0.6s ease both;
   }
+  .pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 0 rgba(52,211,153,.6); animation: pulse 2s infinite; }
 
   h1 {
     font-family: 'Playfair Display', serif;
     font-size: clamp(36px, 6vw, 64px);
-    font-weight: 700;
-    line-height: 1.1;
+    font-weight: 700; line-height: 1.1;
     animation: fadeUp 0.6s 0.1s ease both;
   }
-
-  h1 span {
+  .grad, h1 span {
     background: linear-gradient(135deg, var(--accent), var(--accent2));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
   }
 
-  .subtitle {
-    margin-top: 16px;
-    color: var(--muted);
-    font-size: 16px;
-    font-weight: 300;
-    animation: fadeUp 0.6s 0.2s ease both;
-  }
+  .subtitle { margin-top: 16px; color: var(--muted); font-size: 16px; font-weight: 300; animation: fadeUp 0.6s 0.2s ease both; }
+  .role { margin-top: 14px; font-family: var(--mono); font-size: 15px; color: var(--text); min-height: 22px; animation: fadeUp 0.6s 0.25s ease both; }
+  .role .caret { display: inline-block; width: 8px; height: 17px; background: var(--accent); vertical-align: -3px; margin-left: 2px; animation: blink 1s steps(1) infinite; }
 
-  .stats-row {
-    display: flex;
-    justify-content: center;
-    gap: 40px;
-    margin-top: 48px;
-    animation: fadeUp 0.6s 0.3s ease both;
+  .cta { display: flex; justify-content: center; gap: 12px; margin-top: 32px; flex-wrap: wrap; animation: fadeUp 0.6s 0.3s ease both; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 11px 22px; border-radius: 12px; font-size: 14px; font-weight: 500;
+    text-decoration: none; transition: transform .2s, box-shadow .2s, background .2s;
   }
+  .btn.primary { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; }
+  .btn.primary:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(79,142,247,.3); }
+  .btn.ghost { border: 1px solid var(--border); color: var(--text); background: var(--card); }
+  .btn.ghost:hover { border-color: rgba(79,142,247,.4); }
+  .btn svg { width: 16px; height: 16px; fill: currentColor; }
 
-  .stat {
-    text-align: center;
-  }
+  .stats-row { display: flex; justify-content: center; gap: 48px; margin-top: 52px; flex-wrap: wrap; animation: fadeUp 0.6s 0.35s ease both; }
+  .stat { text-align: center; }
+  .stat-number { font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 700; }
+  .stat-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 1.5px; margin-top: 4px; }
 
-  .stat-number {
-    font-family: 'Playfair Display', serif;
-    font-size: 32px;
-    font-weight: 700;
-    background: linear-gradient(135deg, var(--accent), var(--accent2));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
+  /* ---------- Sections ---------- */
+  section { padding: 70px 0 10px; }
+  .section-head { margin-bottom: 36px; }
+  .eyebrow { font-family: var(--mono); font-size: 12px; color: var(--accent); letter-spacing: 1px; }
+  .section-head h2 { font-family: 'Playfair Display', serif; font-size: clamp(28px, 4vw, 40px); margin-top: 8px; }
+  .section-head p { color: var(--muted); margin-top: 10px; max-width: 620px; line-height: 1.6; font-size: 15px; }
 
-  .stat-label {
-    font-size: 12px;
-    color: var(--muted);
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
-    margin-top: 4px;
-  }
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in { opacity: 1; transform: none; }
 
-  /* Filter tabs */
-  .filters {
-    display: flex;
-    justify-content: center;
-    gap: 10px;
-    margin-bottom: 48px;
-    flex-wrap: wrap;
-    animation: fadeUp 0.6s 0.4s ease both;
-  }
-
-  .filter-btn {
-    background: var(--card);
-    border: 1px solid var(--border);
-    color: var(--muted);
-    font-family: 'DM Sans', sans-serif;
-    font-size: 13px;
-    font-weight: 500;
-    padding: 8px 20px;
-    border-radius: 20px;
-    cursor: pointer;
-    transition: all 0.2s ease;
-  }
-
-  .filter-btn:hover, .filter-btn.active {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #fff;
-  }
-
-  /* Grid */
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-    gap: 20px;
-    margin-bottom: 80px;
-  }
-
-  .card {
-    background: var(--card);
+  /* ---------- Terminal ---------- */
+  .terminal {
+    background: #0d0d14;
     border: 1px solid var(--border);
     border-radius: 16px;
-    padding: 28px;
-    position: relative;
     overflow: hidden;
+    box-shadow: 0 30px 60px rgba(0,0,0,.45), 0 0 0 1px rgba(79,142,247,.06);
+  }
+  .term-bar { display: flex; align-items: center; gap: 8px; padding: 12px 16px; background: var(--surface); border-bottom: 1px solid var(--border); }
+  .dot { width: 11px; height: 11px; border-radius: 50%; }
+  .dot.r { background: #ff5f57; } .dot.y { background: #febc2e; } .dot.g { background: #28c840; }
+  .term-title { margin-left: 10px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .term-body {
+    font-family: var(--mono); font-size: 13.5px; line-height: 1.65;
+    padding: 18px 20px; height: 380px; overflow-y: auto; cursor: text;
+  }
+  .term-body::-webkit-scrollbar { width: 8px; }
+  .term-body::-webkit-scrollbar-thumb { background: rgba(255,255,255,.08); border-radius: 4px; }
+  .line { white-space: pre-wrap; word-break: break-word; }
+  .prompt { color: var(--ok); }
+  .path { color: var(--accent); }
+  .cmd { color: var(--text); }
+  .status-ok { color: var(--ok); } .status-warn { color: var(--warn); } .status-err { color: var(--err); }
+  .dim { color: var(--muted); }
+  .j-key { color: #93c5fd; } .j-str { color: #fcd34d; } .j-num { color: #f9a8d4; } .j-bool { color: var(--accent2); } .j-punc { color: var(--muted); }
+  .j-str a { color: inherit; }
+  .input-row { display: flex; align-items: center; }
+  .input-row input { margin-left: 8px; }
+  .input-row input {
+    flex: 1; background: transparent; border: none; outline: none;
+    color: var(--text); font-family: var(--mono); font-size: 13.5px; caret-color: var(--accent);
+  }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; padding: 12px 16px; border-top: 1px solid var(--border); background: var(--surface); }
+  .chip {
+    font-family: var(--mono); font-size: 12px; color: var(--muted);
+    background: var(--card); border: 1px solid var(--border); border-radius: 8px;
+    padding: 6px 10px; cursor: pointer; transition: all .2s;
+  }
+  .chip:hover { color: var(--text); border-color: rgba(79,142,247,.4); }
+  .chip .m { color: var(--ok); margin-right: 6px; }
+
+  /* ---------- Projects ---------- */
+  .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .project.featured { grid-column: 1 / -1; }
+  .project {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 28px;
+    position: relative; overflow: hidden; transition: transform .3s, border-color .3s, box-shadow .3s;
+  }
+  .project:hover { transform: translateY(-4px); border-color: rgba(79,142,247,.3); box-shadow: 0 20px 40px rgba(0,0,0,.4); }
+  .project::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--accent), var(--accent2)); opacity: 0; transition: opacity .3s; }
+  .project:hover::before { opacity: 1; }
+  .p-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+  .p-kind { font-family: var(--mono); font-size: 11px; color: var(--accent2); letter-spacing: 1px; text-transform: uppercase; }
+  .p-state { font-size: 11px; padding: 4px 10px; border-radius: 20px; border: 1px solid var(--border); color: var(--muted); }
+  .p-state.live { color: var(--ok); border-color: rgba(52,211,153,.3); background: rgba(52,211,153,.06); }
+  .p-state.wip { color: var(--warn); border-color: rgba(251,191,36,.3); background: rgba(251,191,36,.06); }
+  .project h3 { font-family: 'Playfair Display', serif; font-size: 22px; margin-bottom: 10px; }
+  .project.featured h3 { font-size: 28px; }
+  .project p { color: var(--muted); font-size: 14px; line-height: 1.65; }
+  .project ul { list-style: none; margin-top: 14px; }
+  .project li { color: var(--muted); font-size: 14px; line-height: 1.6; padding-left: 18px; position: relative; margin-bottom: 6px; }
+  .project li::before { content: '›'; position: absolute; left: 2px; color: var(--accent); font-weight: 700; }
+  .stack { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; }
+  .stack span { font-family: var(--mono); font-size: 11px; padding: 4px 9px; border-radius: 6px; background: rgba(79,142,247,.07); border: 1px solid rgba(79,142,247,.18); color: #a8c5fb; }
+  .featured-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 32px; align-items: center; }
+
+  /* architecture diagram */
+  .arch { display: flex; flex-direction: column; gap: 0; align-items: stretch; }
+  .arch-node {
+    border: 1px solid var(--border); background: var(--surface); border-radius: 12px; padding: 12px 16px;
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  }
+  .arch-node b { font-size: 14px; font-weight: 500; }
+  .arch-node small { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+  .arch-node.api { border-color: rgba(79,142,247,.35); background: rgba(79,142,247,.06); }
+  .arch-node.db { border-color: rgba(3,239,98,.25); background: rgba(3,239,98,.04); }
+  .arch-link { position: relative; height: 34px; margin-left: 28px; border-left: 1px dashed rgba(167,139,250,.5); }
+  .arch-link span { position: absolute; left: 12px; top: 8px; font-family: var(--mono); font-size: 10.5px; color: var(--accent2); }
+  .arch-link::after {
+    content: ''; position: absolute; left: -4px; top: 0; width: 7px; height: 7px; border-radius: 50%;
+    background: var(--accent2); box-shadow: 0 0 10px var(--accent2); animation: flow 2.2s linear infinite;
+  }
+
+  /* ---------- Timeline ---------- */
+  .timeline { position: relative; margin-left: 8px; padding-left: 34px; border-left: 1px solid rgba(79,142,247,.25); }
+  .t-item { position: relative; padding-bottom: 30px; }
+  .t-item:last-child { padding-bottom: 0; }
+  .t-item::before {
+    content: ''; position: absolute; left: -41px; top: 4px; width: 13px; height: 13px; border-radius: 50%;
+    background: var(--bg); border: 2px solid var(--accent);
+  }
+  .t-item.next::before { border-color: var(--ok); background: var(--ok); box-shadow: 0 0 0 5px rgba(52,211,153,.15); }
+  .t-date { font-family: var(--mono); font-size: 12px; color: var(--accent); }
+  .t-item.next .t-date { color: var(--ok); }
+  .t-title { font-size: 17px; font-weight: 500; margin-top: 4px; }
+  .t-desc { color: var(--muted); font-size: 14px; margin-top: 4px; line-height: 1.6; }
+
+  /* ---------- Certifications (original) ---------- */
+  .filters { display: flex; justify-content: center; gap: 10px; margin-bottom: 36px; flex-wrap: wrap; }
+  .filter-btn {
+    background: var(--card); border: 1px solid var(--border); color: var(--muted);
+    font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500;
+    padding: 8px 20px; border-radius: 20px; cursor: pointer; transition: all 0.2s ease;
+  }
+  .filter-btn:hover, .filter-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; margin-bottom: 40px; }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 28px;
+    position: relative; overflow: hidden;
     transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-    animation: fadeUp 0.5s ease both;
   }
-
-  .card:hover {
-    transform: translateY(-4px);
-    border-color: rgba(79,142,247,0.3);
-    box-shadow: 0 20px 40px rgba(0,0,0,0.4), 0 0 0 1px rgba(79,142,247,0.1);
-  }
-
-  .card::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 2px;
-    background: linear-gradient(90deg, var(--accent), var(--accent2));
-    opacity: 0;
-    transition: opacity 0.3s ease;
-  }
-
+  .card:hover { transform: translateY(-4px); border-color: rgba(79,142,247,0.3); box-shadow: 0 20px 40px rgba(0,0,0,0.4), 0 0 0 1px rgba(79,142,247,0.1); }
+  .card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--accent), var(--accent2)); opacity: 0; transition: opacity 0.3s ease; }
   .card:hover::before { opacity: 1; }
-
-  .card-header {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    margin-bottom: 18px;
-  }
-
-  .org-badge {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 5px 12px;
-    border-radius: 8px;
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.5px;
-  }
-
-  .org-badge.datacamp {
-    background: rgba(3,239,98,0.08);
-    border: 1px solid rgba(3,239,98,0.2);
-    color: var(--dc);
-  }
-
-  .org-badge.google {
-    background: rgba(66,133,244,0.08);
-    border: 1px solid rgba(66,133,244,0.2);
-    color: var(--google);
-  }
-
-  .org-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-  }
-
+  .card-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 18px; }
+  .org-badge { display: flex; align-items: center; gap: 8px; padding: 5px 12px; border-radius: 8px; font-size: 11px; font-weight: 500; letter-spacing: 0.5px; }
+  .org-badge.datacamp { background: rgba(3,239,98,0.08); border: 1px solid rgba(3,239,98,0.2); color: var(--dc); }
+  .org-badge.google { background: rgba(66,133,244,0.08); border: 1px solid rgba(66,133,244,0.2); color: var(--google); }
+  .org-dot { width: 6px; height: 6px; border-radius: 50%; }
   .org-badge.datacamp .org-dot { background: var(--dc); }
   .org-badge.google .org-dot { background: var(--google); }
-
-  .card-date {
-    font-size: 12px;
-    color: var(--muted);
-  }
-
-  .card-title {
-    font-family: 'Playfair Display', serif;
-    font-size: 18px;
-    font-weight: 700;
-    line-height: 1.3;
-    margin-bottom: 10px;
-    color: var(--text);
-  }
-
-  .card-desc {
-    font-size: 13px;
-    color: var(--muted);
-    line-height: 1.6;
-    margin-bottom: 18px;
-  }
-
-  .card-footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  .hours-pill {
-    background: rgba(255,255,255,0.04);
-    border: 1px solid var(--border);
-    color: var(--muted);
-    font-size: 11px;
-    padding: 4px 10px;
-    border-radius: 6px;
-  }
-
-  .card-icon {
-    width: 36px;
-    height: 36px;
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 18px;
-  }
-
+  .card-date { font-size: 12px; color: var(--muted); }
+  .card-title { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; line-height: 1.3; margin-bottom: 10px; color: var(--text); }
+  .card-desc { font-size: 13px; color: var(--muted); line-height: 1.6; margin-bottom: 18px; }
+  .card-footer { display: flex; align-items: center; justify-content: space-between; }
+  .hours-pill { background: rgba(255,255,255,0.04); border: 1px solid var(--border); color: var(--muted); font-size: 11px; padding: 4px 10px; border-radius: 6px; }
+  .card-icon { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; }
   .card-icon.dc { background: rgba(3,239,98,0.08); }
   .card-icon.gc { background: rgba(66,133,244,0.08); }
-
-  /* Category label */
-  .category-tag {
-    display: inline-block;
-    font-size: 10px;
-    font-weight: 500;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    padding: 3px 8px;
-    border-radius: 4px;
-    background: rgba(167,139,250,0.08);
-    border: 1px solid rgba(167,139,250,0.2);
-    color: var(--accent2);
-    margin-bottom: 10px;
-  }
-
-  /* Footer */
-  footer {
-    text-align: center;
-    padding: 40px 0;
-    border-top: 1px solid var(--border);
-    color: var(--muted);
-    font-size: 13px;
-    position: relative;
-    z-index: 1;
-  }
-
-  footer a {
-    color: var(--accent);
-    text-decoration: none;
-  }
-
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(20px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-
-  /* hidden class for filtering */
+  .category-tag { display: inline-block; font-size: 10px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; padding: 3px 8px; border-radius: 4px; background: rgba(167,139,250,0.08); border: 1px solid rgba(167,139,250,0.2); color: var(--accent2); margin-bottom: 10px; }
   .card.hidden { display: none; }
+
+  /* ---------- Contact ---------- */
+  .contact-box {
+    margin: 30px 0 80px; text-align: center; padding: 56px 28px; border-radius: 20px;
+    border: 1px solid rgba(79,142,247,.2);
+    background: radial-gradient(ellipse at top, rgba(79,142,247,.10), transparent 60%), var(--card);
+  }
+  .contact-box h2 { font-family: 'Playfair Display', serif; font-size: clamp(26px, 4vw, 38px); }
+  .contact-box p { color: var(--muted); margin: 12px auto 0; max-width: 520px; line-height: 1.6; }
+  .langs { display: flex; justify-content: center; gap: 10px; margin-top: 22px; flex-wrap: wrap; }
+  .langs span { font-size: 13px; padding: 6px 14px; border-radius: 20px; background: var(--surface); border: 1px solid var(--border); color: var(--muted); }
+  .langs b { color: var(--text); font-weight: 500; }
+
+  footer { text-align: center; padding: 40px 0; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; position: relative; z-index: 1; }
+  footer a { color: var(--accent); text-decoration: none; }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes blink { 50% { opacity: 0; } }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(52,211,153,.6); } 70% { box-shadow: 0 0 0 8px rgba(52,211,153,0); } 100% { box-shadow: 0 0 0 0 rgba(52,211,153,0); } }
+  @keyframes flow { from { top: 0; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } to { top: 100%; opacity: 0; } }
+
+  @media (max-width: 760px) {
+    .nav-links { display: none; }
+    .featured-grid, .projects { grid-template-columns: 1fr; }
+    .container { padding: 0 20px; }
+    .term-body { height: 340px; font-size: 12.5px; }
+    .stats-row { gap: 28px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
 </style>
 </head>
 <body>
@@ -346,183 +296,473 @@
 <div class="glow"></div>
 <div class="glow2"></div>
 
-<div class="container">
+<nav>
+  <div class="container">
+    <a href="#top" class="logo">~/<b>zaineb</b></a>
+    <div class="nav-links">
+      <a href="#api">API</a>
+      <a href="#projets">Projets</a>
+      <a href="#parcours">Parcours</a>
+      <a href="#certifications">Certifications</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<div class="container" id="top">
   <header>
-    <div class="badge">Portfolio de Certifications</div>
+    <div class="badge"><span class="pulse"></span>Disponible pour un stage PFE</div>
     <h1>Zaineb <span>Ben Hmida</span></h1>
-    <p class="subtitle">Étudiante en Licence — Informatique & Multimédia · ISITCOM</p>
+    <p class="subtitle">Étudiante en 3<sup>e</sup> année — Licence Informatique &amp; Multimédia · ISITCOM</p>
+    <p class="role" aria-live="polite"><span id="role"></span><span class="caret"></span></p>
+    <div class="cta">
+      <a class="btn primary" href="#api">
+        <svg viewBox="0 0 24 24"><path d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm1.7 3.3-1.4 1.4L6.6 12l-2.3 2.3 1.4 1.4L9.4 12 5.7 8.3zM11 15h6v-2h-6v2z"/></svg>
+        Interroger mon API
+      </a>
+      <a class="btn ghost" href="https://github.com/zainebben-h" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .6 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>
+        GitHub
+      </a>
+      <a class="btn ghost" href="mailto:zainebbenhmida26@gmail.com">
+        <svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+        Me contacter
+      </a>
+    </div>
     <div class="stats-row">
-      <div class="stat">
-        <div class="stat-number">8</div>
-        <div class="stat-label">Certificats</div>
-      </div>
-      <div class="stat">
-        <div class="stat-number">2</div>
-        <div class="stat-label">Organismes</div>
-      </div>
-      <div class="stat">
-        <div class="stat-number">28h</div>
-        <div class="stat-label">De formation</div>
-      </div>
+      <div class="stat"><div class="stat-number grad">3</div><div class="stat-label">Projets</div></div>
+      <div class="stat"><div class="stat-number grad">8</div><div class="stat-label">Certificats</div></div>
+      <div class="stat"><div class="stat-number grad">1</div><div class="stat-label">Stage en entreprise</div></div>
+      <div class="stat"><div class="stat-number grad">3</div><div class="stat-label">Langues</div></div>
     </div>
   </header>
 
-  <div class="filters">
-    <button class="filter-btn active" onclick="filter('all', this)">Tous</button>
-    <button class="filter-btn" onclick="filter('datacamp', this)">DataCamp</button>
-    <button class="filter-btn" onclick="filter('google', this)">ISITCOM Google Club</button>
-    <button class="filter-btn" onclick="filter('backend', this)">Backend</button>
-    <button class="filter-btn" onclick="filter('python', this)">Python</button>
-    <button class="filter-btn" onclick="filter('data', this)">Data</button>
-  </div>
-
-  <div class="grid" id="grid">
-
-    <!-- Backend Development -->
-    <div class="card" data-tags="google backend" style="animation-delay:0.05s">
-      <div class="card-header">
-        <span class="org-badge google"><span class="org-dot"></span>ISITCOM Google Club</span>
-        <span class="card-date">08 Avr 2026</span>
-      </div>
-      <div class="category-tag">Backend</div>
-      <div class="card-title">Backend Development Workshop</div>
-      <div class="card-desc">Exploration des fondamentaux du développement côté serveur, architecture API et logique applicative.</div>
-      <div class="card-footer">
-        <div class="card-icon gc">🖥️</div>
-      </div>
+  <!-- ================= API TERMINAL ================= -->
+  <section id="api" class="reveal">
+    <div class="section-head">
+      <div class="eyebrow">// 01 — API</div>
+      <h2>Mon CV, sous forme d'<span class="grad">API REST</span></h2>
+      <p>Je suis développeuse backend : alors plutôt qu'un long texte, interrogez-moi comme une API. Tapez une commande ou cliquez sur une route ci-dessous. Essayez <code>help</code>.</p>
     </div>
 
-    <!-- React Fundamentals -->
-    <div class="card" data-tags="google frontend" style="animation-delay:0.1s">
-      <div class="card-header">
-        <span class="org-badge google"><span class="org-dot"></span>ISITCOM Google Club</span>
-        <span class="card-date">01 Avr 2026</span>
+    <div class="terminal">
+      <div class="term-bar">
+        <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+        <span class="term-title">zaineb@api — bash — 80×24</span>
       </div>
-      <div class="category-tag">Frontend</div>
-      <div class="card-title">React Fundamentals</div>
-      <div class="card-desc">Maîtrise des fondamentaux de React et développement d'applications web interactives par la pratique.</div>
-      <div class="card-footer">
-        <div class="card-icon gc">⚛️</div>
+      <div class="term-body" id="term">
+        <div id="out"></div>
+        <div class="input-row">
+          <span class="prompt">zaineb@api</span><span class="dim">:</span><span class="path">~</span><span class="dim">$</span>
+          <input id="cmd" type="text" autocomplete="off" spellcheck="false" aria-label="Commande du terminal" placeholder="GET /zaineb">
+        </div>
       </div>
-    </div>
-
-    <!-- Intermediate R -->
-    <div class="card" data-tags="datacamp data" style="animation-delay:0.15s">
-      <div class="card-header">
-        <span class="org-badge datacamp"><span class="org-dot"></span>DataCamp</span>
-        <span class="card-date">Mai 2025</span>
-      </div>
-      <div class="category-tag">Data Science</div>
-      <div class="card-title">Intermediate R</div>
-      <div class="card-desc">Programmation R niveau intermédiaire pour l'analyse et la manipulation de données.</div>
-      <div class="card-footer">
-        <span class="hours-pill">6 hrs</span>
-        <div class="card-icon dc">📊</div>
+      <div class="chips" id="chips">
+        <button class="chip" data-cmd="GET /zaineb"><span class="m">GET</span>/zaineb</button>
+        <button class="chip" data-cmd="GET /zaineb/skills"><span class="m">GET</span>/skills</button>
+        <button class="chip" data-cmd="GET /zaineb/projects"><span class="m">GET</span>/projects</button>
+        <button class="chip" data-cmd="GET /zaineb/experience"><span class="m">GET</span>/experience</button>
+        <button class="chip" data-cmd="GET /zaineb/contact"><span class="m">GET</span>/contact</button>
+        <button class="chip" data-cmd="POST /zaineb/hire"><span class="m" style="color:var(--warn)">POST</span>/hire</button>
       </div>
     </div>
+  </section>
 
-    <!-- OOP Python -->
-    <div class="card" data-tags="datacamp python" style="animation-delay:0.2s">
-      <div class="card-header">
-        <span class="org-badge datacamp"><span class="org-dot"></span>DataCamp</span>
-        <span class="card-date">Mai 2025</span>
-      </div>
-      <div class="category-tag">Python</div>
-      <div class="card-title">Object-Oriented Programming in Python</div>
-      <div class="card-desc">Conception orientée objet en Python : classes, héritage, encapsulation et polymorphisme.</div>
-      <div class="card-footer">
-        <span class="hours-pill">4 hrs</span>
-        <div class="card-icon dc">🐍</div>
-      </div>
+  <!-- ================= PROJECTS ================= -->
+  <section id="projets" class="reveal">
+    <div class="section-head">
+      <div class="eyebrow">// 02 — Projets</div>
+      <h2>Ce que j'ai <span class="grad">construit</span></h2>
+      <p>Des projets concrets, du backend sécurisé à l'application desktop, en passant par l'IA.</p>
     </div>
 
-    <!-- Data Types Python -->
-    <div class="card" data-tags="datacamp python" style="animation-delay:0.25s">
-      <div class="card-header">
-        <span class="org-badge datacamp"><span class="org-dot"></span>DataCamp</span>
-        <span class="card-date">Avr 2025</span>
+    <div class="projects">
+      <article class="project featured">
+        <div class="featured-grid">
+          <div>
+            <div class="p-top"><span class="p-kind">Full-stack · Projet phare</span><span class="p-state live">Réalisé</span></div>
+            <h3>MatchPro</h3>
+            <p>Plateforme de mise en relation entre étudiants et offres d'emploi / entreprises.</p>
+            <ul>
+              <li>API REST complète avec Express et relations Mongoose (<code>populate</code>)</li>
+              <li>Authentification JWT + hachage des mots de passe avec bcryptjs</li>
+              <li>Algorithme de matching par compétences entre profils et offres</li>
+              <li>Gestion de l'authentification côté frontend et refonte de l'interface</li>
+            </ul>
+            <div class="stack"><span>Node.js</span><span>Express</span><span>MongoDB Atlas</span><span>Mongoose</span><span>JWT</span><span>bcryptjs</span><span>Bootstrap 5</span><span>JavaScript</span></div>
+          </div>
+          <div class="arch" aria-label="Architecture de MatchPro">
+            <div class="arch-node"><b>Interface web</b><small>Bootstrap 5 · JS vanilla</small></div>
+            <div class="arch-link"><span>fetch() + Bearer token</span></div>
+            <div class="arch-node api"><b>API REST</b><small>Express · middleware JWT</small></div>
+            <div class="arch-link"><span>Mongoose · populate()</span></div>
+            <div class="arch-node db"><b>Base de données</b><small>MongoDB Atlas</small></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="p-top"><span class="p-kind">Web · IA</span><span class="p-state wip">En cours</span></div>
+        <h3>StoryMap</h3>
+        <p>Application web de récits interactifs à embranchements : le lecteur choisit la suite de l'histoire et l'IA génère de nouveaux chemins. Piste de projet de fin d'études.</p>
+        <div class="stack"><span>Web</span><span>IA générative</span><span>Arbre de récits</span></div>
+      </article>
+
+      <article class="project">
+        <div class="p-top"><span class="p-kind">Desktop · Java</span><span class="p-state live">Réalisé</span></div>
+        <h3>Gestion d'étudiants</h3>
+        <p>Application desktop structurée en couches selon le modèle MVC, avec traitements en threads séparés pour garder l'interface réactive (EDT).</p>
+        <div class="stack"><span>Java</span><span>Swing</span><span>MVC</span><span>Concurrence</span></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= TIMELINE ================= -->
+  <section id="parcours" class="reveal">
+    <div class="section-head">
+      <div class="eyebrow">// 03 — Parcours</div>
+      <h2>Mon <span class="grad">parcours</span></h2>
+    </div>
+    <div class="timeline">
+      <div class="t-item next">
+        <div class="t-date">Prochaine étape</div>
+        <div class="t-title">Stage de fin d'études — développement backend / web</div>
+        <div class="t-desc">À la recherche d'un PFE pour concevoir des API et des plateformes web en conditions réelles.</div>
       </div>
-      <div class="category-tag">Python</div>
-      <div class="card-title">Data Types in Python</div>
-      <div class="card-desc">Maîtrise des types de données Python : listes, dictionnaires, sets, tuples et structures avancées.</div>
-      <div class="card-footer">
-        <span class="hours-pill">4 hrs</span>
-        <div class="card-icon dc">🐍</div>
+      <div class="t-item">
+        <div class="t-date">Juin 2026</div>
+        <div class="t-title">Stagiaire — Service informatique · Leoni Wiring Systems</div>
+        <div class="t-desc">Câblage structuré et installation réseau ; découverte de l'infrastructure IT d'un site industriel et du travail en équipe technique.</div>
+      </div>
+      <div class="t-item">
+        <div class="t-date">Avril 2026</div>
+        <div class="t-title">ISITCOM Google Club — Backend &amp; React</div>
+        <div class="t-desc">Deux workshops : développement backend (architecture API) et fondamentaux de React.</div>
+      </div>
+      <div class="t-item">
+        <div class="t-date">Février — Mai 2025</div>
+        <div class="t-title">6 certifications DataCamp</div>
+        <div class="t-desc">Python, SQL, R et Data Engineering — 22 heures de formation.</div>
+      </div>
+      <div class="t-item">
+        <div class="t-date">2024 — aujourd'hui</div>
+        <div class="t-title">Licence Informatique &amp; Multimédia · ISITCOM, Hammam Sousse</div>
+        <div class="t-desc">IA &amp; Machine Learning, traitement d'image et compression, Java avancé, développement web.</div>
+      </div>
+      <div class="t-item">
+        <div class="t-date">2024</div>
+        <div class="t-title">Baccalauréat Sciences de l'Informatique · Lycée Technique de Médenine</div>
       </div>
     </div>
+  </section>
 
-    <!-- Intermediate Python -->
-    <div class="card" data-tags="datacamp python backend" style="animation-delay:0.3s">
-      <div class="card-header">
-        <span class="org-badge datacamp"><span class="org-dot"></span>DataCamp</span>
-        <span class="card-date">Mar 2025</span>
-      </div>
-      <div class="category-tag">Python</div>
-      <div class="card-title">Intermediate Python for Developers</div>
-      <div class="card-desc">Python intermédiaire appliqué au développement logiciel : bonnes pratiques, débogage et performance.</div>
-      <div class="card-footer">
-        <span class="hours-pill">2 hrs</span>
-        <div class="card-icon dc">🐍</div>
-      </div>
+  <!-- ================= CERTIFICATIONS ================= -->
+  <section id="certifications" class="reveal">
+    <div class="section-head">
+      <div class="eyebrow">// 04 — Certifications</div>
+      <h2>Certifications <span class="grad">&amp; formations</span></h2>
+      <p>8 certificats · 2 organismes · 22 h de formation DataCamp + 2 workshops.</p>
     </div>
 
-    <!-- Intermediate SQL -->
-    <div class="card" data-tags="datacamp data backend" style="animation-delay:0.35s">
-      <div class="card-header">
-        <span class="org-badge datacamp"><span class="org-dot"></span>DataCamp</span>
-        <span class="card-date">Fév 2025</span>
-      </div>
-      <div class="category-tag">Base de données</div>
-      <div class="card-title">Intermediate SQL</div>
-      <div class="card-desc">SQL niveau intermédiaire : requêtes complexes, jointures avancées, sous-requêtes et agrégations.</div>
-      <div class="card-footer">
-        <span class="hours-pill">4 hrs</span>
-        <div class="card-icon dc">🗄️</div>
-      </div>
+    <div class="filters">
+      <button class="filter-btn active" onclick="filter('all', this)">Tous</button>
+      <button class="filter-btn" onclick="filter('datacamp', this)">DataCamp</button>
+      <button class="filter-btn" onclick="filter('google', this)">ISITCOM Google Club</button>
+      <button class="filter-btn" onclick="filter('backend', this)">Backend</button>
+      <button class="filter-btn" onclick="filter('python', this)">Python</button>
+      <button class="filter-btn" onclick="filter('data', this)">Data</button>
     </div>
 
-    <!-- Understanding Data Engineering -->
-    <div class="card" data-tags="datacamp data" style="animation-delay:0.4s">
-      <div class="card-header">
-        <span class="org-badge datacamp"><span class="org-dot"></span>DataCamp</span>
-        <span class="card-date">Fév 2025</span>
+    <div class="grid" id="grid">
+      <div class="card" data-tags="google backend">
+        <div class="card-header"><span class="org-badge google"><span class="org-dot"></span>ISITCOM Google Club</span><span class="card-date">08 Avr 2026</span></div>
+        <div class="category-tag">Backend</div>
+        <div class="card-title">Backend Development Workshop</div>
+        <div class="card-desc">Exploration des fondamentaux du développement côté serveur, architecture API et logique applicative.</div>
+        <div class="card-footer"><div class="card-icon gc">🖥️</div></div>
       </div>
-      <div class="category-tag">Data Engineering</div>
-      <div class="card-title">Understanding Data Engineering</div>
-      <div class="card-desc">Introduction à l'ingénierie des données : pipelines, entrepôts de données et infrastructure data.</div>
-      <div class="card-footer">
-        <span class="hours-pill">2 hrs</span>
-        <div class="card-icon dc">⚙️</div>
+      <div class="card" data-tags="google frontend">
+        <div class="card-header"><span class="org-badge google"><span class="org-dot"></span>ISITCOM Google Club</span><span class="card-date">01 Avr 2026</span></div>
+        <div class="category-tag">Frontend</div>
+        <div class="card-title">React Fundamentals</div>
+        <div class="card-desc">Maîtrise des fondamentaux de React et développement d'applications web interactives par la pratique.</div>
+        <div class="card-footer"><div class="card-icon gc">⚛️</div></div>
+      </div>
+      <div class="card" data-tags="datacamp data">
+        <div class="card-header"><span class="org-badge datacamp"><span class="org-dot"></span>DataCamp</span><span class="card-date">Mai 2025</span></div>
+        <div class="category-tag">Data Science</div>
+        <div class="card-title">Intermediate R</div>
+        <div class="card-desc">Programmation R niveau intermédiaire pour l'analyse et la manipulation de données.</div>
+        <div class="card-footer"><span class="hours-pill">6 hrs</span><div class="card-icon dc">📊</div></div>
+      </div>
+      <div class="card" data-tags="datacamp python">
+        <div class="card-header"><span class="org-badge datacamp"><span class="org-dot"></span>DataCamp</span><span class="card-date">Mai 2025</span></div>
+        <div class="category-tag">Python</div>
+        <div class="card-title">Object-Oriented Programming in Python</div>
+        <div class="card-desc">Conception orientée objet en Python : classes, héritage, encapsulation et polymorphisme.</div>
+        <div class="card-footer"><span class="hours-pill">4 hrs</span><div class="card-icon dc">🐍</div></div>
+      </div>
+      <div class="card" data-tags="datacamp python">
+        <div class="card-header"><span class="org-badge datacamp"><span class="org-dot"></span>DataCamp</span><span class="card-date">Avr 2025</span></div>
+        <div class="category-tag">Python</div>
+        <div class="card-title">Data Types in Python</div>
+        <div class="card-desc">Maîtrise des types de données Python : listes, dictionnaires, sets, tuples et structures avancées.</div>
+        <div class="card-footer"><span class="hours-pill">4 hrs</span><div class="card-icon dc">🐍</div></div>
+      </div>
+      <div class="card" data-tags="datacamp python backend">
+        <div class="card-header"><span class="org-badge datacamp"><span class="org-dot"></span>DataCamp</span><span class="card-date">Mar 2025</span></div>
+        <div class="category-tag">Python</div>
+        <div class="card-title">Intermediate Python for Developers</div>
+        <div class="card-desc">Python intermédiaire appliqué au développement logiciel : bonnes pratiques, débogage et performance.</div>
+        <div class="card-footer"><span class="hours-pill">2 hrs</span><div class="card-icon dc">🐍</div></div>
+      </div>
+      <div class="card" data-tags="datacamp data backend">
+        <div class="card-header"><span class="org-badge datacamp"><span class="org-dot"></span>DataCamp</span><span class="card-date">Fév 2025</span></div>
+        <div class="category-tag">Base de données</div>
+        <div class="card-title">Intermediate SQL</div>
+        <div class="card-desc">SQL niveau intermédiaire : requêtes complexes, jointures avancées, sous-requêtes et agrégations.</div>
+        <div class="card-footer"><span class="hours-pill">4 hrs</span><div class="card-icon dc">🗄️</div></div>
+      </div>
+      <div class="card" data-tags="datacamp data">
+        <div class="card-header"><span class="org-badge datacamp"><span class="org-dot"></span>DataCamp</span><span class="card-date">Fév 2025</span></div>
+        <div class="category-tag">Data Engineering</div>
+        <div class="card-title">Understanding Data Engineering</div>
+        <div class="card-desc">Introduction à l'ingénierie des données : pipelines, entrepôts de données et infrastructure data.</div>
+        <div class="card-footer"><span class="hours-pill">2 hrs</span><div class="card-icon dc">⚙️</div></div>
       </div>
     </div>
+  </section>
 
-  </div>
+  <!-- ================= CONTACT ================= -->
+  <section id="contact" class="reveal">
+    <div class="contact-box">
+      <div class="eyebrow">// 05 — Contact</div>
+      <h2 style="margin-top:8px">Travaillons <span class="grad">ensemble</span></h2>
+      <p>Je cherche un stage de fin d'études en développement backend / web. Une offre, une question, un projet ? Écrivez-moi.</p>
+      <div class="cta">
+        <a class="btn primary" href="mailto:zainebbenhmida26@gmail.com">zainebbenhmida26@gmail.com</a>
+        <a class="btn ghost" href="https://github.com/zainebben-h" target="_blank" rel="noopener">github.com/zainebben-h</a>
+      </div>
+      <div class="langs">
+        <span><b>Arabe</b> · langue maternelle</span>
+        <span><b>Anglais</b> · bilingue</span>
+        <span><b>Français</b> · professionnel</span>
+      </div>
+    </div>
+  </section>
 </div>
 
 <footer>
   <div class="container">
-    <p>© 2026 Zaineb Ben Hmida · <a href="mailto:zainebbенhmida26@gmail.com">zainebbенhmida26@gmail.com</a></p>
+    <p>© 2026 Zaineb Ben Hmida · <a href="mailto:zainebbenhmida26@gmail.com">zainebbenhmida26@gmail.com</a> · Médenine / Sousse, Tunisie</p>
   </div>
 </footer>
 
 <script>
+  /* ---------- Certifications filter (original) ---------- */
   function filter(tag, btn) {
     document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
-
     document.querySelectorAll('.card').forEach(card => {
-      if (tag === 'all') {
-        card.classList.remove('hidden');
-      } else {
-        const tags = card.dataset.tags || '';
-        if (tags.includes(tag)) {
-          card.classList.remove('hidden');
-        } else {
-          card.classList.add('hidden');
-        }
-      }
+      const tags = card.dataset.tags || '';
+      card.classList.toggle('hidden', tag !== 'all' && !tags.split(' ').includes(tag));
     });
   }
+
+  /* ---------- Typing role in hero ---------- */
+  const roles = ['Développeuse backend · Node.js / Express', 'API REST · JWT · MongoDB', 'Curieuse d\'IA et de données'];
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  (function typeRoles() {
+    const el = document.getElementById('role');
+    if (reduce) { el.textContent = roles[0]; return; }
+    let r = 0, i = 0, del = false;
+    (function tick() {
+      const word = roles[r];
+      el.textContent = word.slice(0, i);
+      if (!del && i < word.length) { i++; setTimeout(tick, 55); }
+      else if (!del) { del = true; setTimeout(tick, 1800); }
+      else if (i > 0) { i--; setTimeout(tick, 25); }
+      else { del = false; r = (r + 1) % roles.length; setTimeout(tick, 300); }
+    })();
+  })();
+
+  /* ---------- Scroll reveal + active nav ---------- */
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  const navIO = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        document.querySelectorAll('.nav-links a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+      }
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  document.querySelectorAll('section[id]').forEach(s => navIO.observe(s));
+
+  /* ---------- API terminal ---------- */
+  const DATA = {
+    '/zaineb': {
+      name: 'Zaineb Ben Hmida',
+      role: 'Développeuse backend (étudiante)',
+      education: 'Licence Informatique & Multimédia — ISITCOM, 3e année',
+      location: 'Tunisie',
+      status: 'open_to_work',
+      looking_for: 'Stage PFE — développement backend / web',
+      languages: ['arabe', 'anglais', 'français'],
+      links: { github: 'https://github.com/zainebben-h' }
+    },
+    '/zaineb/skills': {
+      backend: ['Node.js', 'Express.js', 'API REST', 'JWT', 'bcryptjs'],
+      databases: ['MongoDB Atlas', 'Mongoose', 'SQL'],
+      frontend: ['JavaScript', 'HTML/CSS', 'Bootstrap 5', 'React'],
+      other: ['Java (Swing, MVC)', 'Python', 'Git & GitHub', 'Postman'],
+      learning_now: ['IA générative', 'tableaux de bord']
+    },
+    '/zaineb/projects': [
+      { id: 1, name: 'MatchPro', type: 'full-stack', status: 'done',
+        stack: ['Node.js', 'Express', 'MongoDB', 'JWT'],
+        highlights: ['API REST complète', 'auth JWT + bcryptjs', 'matching par compétences'] },
+      { id: 2, name: 'StoryMap', type: 'web + IA', status: 'in_progress',
+        summary: 'récits interactifs à embranchements générés par IA' },
+      { id: 3, name: 'Gestion d\'étudiants', type: 'desktop', status: 'done',
+        stack: ['Java', 'Swing', 'MVC', 'threads'] }
+    ],
+    '/zaineb/experience': [
+      { company: 'Leoni Wiring Systems', role: 'Stagiaire — service informatique', date: '2026-06',
+        tasks: ['câblage structuré', 'installation réseau', 'travail en équipe technique'] }
+    ],
+    '/zaineb/contact': {
+      email: 'zainebbenhmida26@gmail.com',
+      github: 'https://github.com/zainebben-h',
+      response_time: '< 24h'
+    }
+  };
+
+  const out = document.getElementById('out');
+  const input = document.getElementById('cmd');
+  const term = document.getElementById('term');
+  const history = []; let hIdx = -1; let busy = false;
+
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  function highlight(obj) {
+    const json = JSON.stringify(obj, null, 2);
+    return esc(json).replace(/(&quot;(?:[^&]|&(?!quot;))*?&quot;)(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d+)?|[{}\[\],]/g, (m, str, colon, bool) => {
+      if (str) {
+        if (colon) return `<span class="j-key">${str}</span><span class="j-punc">:</span>`;
+        const raw = str.slice(6, -6);
+        if (/^https?:\/\//.test(raw)) return `<span class="j-str">&quot;<a href="${raw}" target="_blank" rel="noopener">${raw}</a>&quot;</span>`;
+        if (/^[^@\s]+@[^@\s]+$/.test(raw)) return `<span class="j-str">&quot;<a href="mailto:${raw}">${raw}</a>&quot;</span>`;
+        return `<span class="j-str">${str}</span>`;
+      }
+      if (bool) return `<span class="j-bool">${m}</span>`;
+      if (/^-?\d/.test(m)) return `<span class="j-num">${m}</span>`;
+      return `<span class="j-punc">${m}</span>`;
+    });
+  }
+
+  function print(html, cls = '') {
+    const d = document.createElement('div');
+    d.className = 'line ' + cls;
+    d.innerHTML = html;
+    out.appendChild(d);
+    term.scrollTop = term.scrollHeight;
+    return d;
+  }
+
+  async function printLines(html) {
+    const lines = html.split('\n');
+    for (const l of lines) {
+      print(l || ' ');
+      if (!reduce) await new Promise(r => setTimeout(r, 14));
+    }
+  }
+
+  function echo(cmd) {
+    print(`<span class="prompt">zaineb@api</span><span class="dim">:</span><span class="path">~</span><span class="dim">$</span> <span class="cmd">${esc(cmd)}</span>`);
+  }
+
+  const HELP = [
+    '<span class="dim">Routes disponibles :</span>',
+    '  <span class="status-ok">GET</span>  /zaineb              profil',
+    '  <span class="status-ok">GET</span>  /zaineb/skills       compétences',
+    '  <span class="status-ok">GET</span>  /zaineb/projects     projets',
+    '  <span class="status-ok">GET</span>  /zaineb/experience   expérience',
+    '  <span class="status-ok">GET</span>  /zaineb/contact      contact',
+    '  <span class="status-warn">POST</span> /zaineb/hire         ✨',
+    '<span class="dim">Autres : help, clear, whoami, ls. Astuce : ↑ / ↓ pour l\'historique.</span>'
+  ].join('\n');
+
+  let queue = Promise.resolve();
+  function run(raw) { queue = queue.then(() => exec(raw)); return queue; }
+
+  async function exec(raw) {
+    const cmd = raw.trim();
+    if (!cmd) return;
+    busy = true;
+    echo(cmd);
+    history.unshift(cmd); hIdx = -1;
+    const lower = cmd.toLowerCase();
+
+    if (lower === 'clear' || lower === 'cls') { out.innerHTML = ''; busy = false; return; }
+    if (lower === 'help') { await printLines(HELP); print(' '); busy = false; return; }
+    if (lower === 'whoami') { print('zaineb — développeuse backend en devenir 👩‍💻'); print(' '); busy = false; return; }
+    if (lower === 'ls') { print('<span class="path">skills/  projects/  experience/  contact/</span>'); print(' '); busy = false; return; }
+    if (lower.startsWith('sudo')) { print('<span class="status-err">zaineb n\'est pas dans le fichier sudoers. Cet incident sera signalé. 😄</span>'); print(' '); busy = false; return; }
+
+    let [method, path] = cmd.split(/\s+/);
+    if (!path) { path = method; method = 'GET'; }
+    method = method.toUpperCase();
+    if (!path.startsWith('/')) path = '/' + path;
+    path = path.replace(/\/+$/, '') || '/';
+    if (path === '/' ) path = '/zaineb';
+    if (!path.startsWith('/zaineb')) path = '/zaineb' + path;
+
+    const ms = Math.floor(18 + Math.random() * 40);
+    print('<span class="dim">…</span>');
+    if (!reduce) await new Promise(r => setTimeout(r, 260));
+    out.lastChild.remove();
+
+    if (method === 'POST' && path === '/zaineb/hire') {
+      print(`<span class="status-ok">HTTP/1.1 201 Created</span>  <span class="dim">· ${ms} ms</span>`);
+      await printLines(highlight({
+        message: 'Excellente décision ! 🎉',
+        next_step: 'Envoyez-moi votre offre de stage par email',
+        email: 'zainebbenhmida26@gmail.com'
+      }));
+    } else if (method !== 'GET') {
+      print(`<span class="status-err">HTTP/1.1 405 Method Not Allowed</span>  <span class="dim">· ${ms} ms</span>`);
+      await printLines(highlight({ error: `${method} non autorisé sur ${path}`, hint: 'essayez GET, ou tapez help' }));
+    } else if (DATA[path]) {
+      print(`<span class="status-ok">HTTP/1.1 200 OK</span>  <span class="dim">· application/json · ${ms} ms</span>`);
+      await printLines(highlight(DATA[path]));
+    } else {
+      print(`<span class="status-err">HTTP/1.1 404 Not Found</span>  <span class="dim">· ${ms} ms</span>`);
+      await printLines(highlight({ error: `Route ${path} introuvable`, hint: 'tapez help pour voir les routes' }));
+    }
+    print(' ');
+    busy = false;
+  }
+
+  input.addEventListener('keydown', e => {
+    if (e.key === 'Enter') { const v = input.value; input.value = ''; run(v); }
+    else if (e.key === 'ArrowUp') { if (hIdx < history.length - 1) { hIdx++; input.value = history[hIdx]; } e.preventDefault(); }
+    else if (e.key === 'ArrowDown') { if (hIdx > 0) { hIdx--; input.value = history[hIdx]; } else { hIdx = -1; input.value = ''; } e.preventDefault(); }
+  });
+  term.addEventListener('click', () => { if (!window.getSelection().toString()) input.focus({ preventScroll: true }); });
+  document.getElementById('chips').addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if (b) run(b.dataset.cmd);
+  });
+
+  // Greeting + first request when the terminal comes into view
+  print('<span class="dim">Bienvenue sur l\'API de Zaineb (v1.0). Tapez </span><span class="status-ok">help</span><span class="dim"> pour commencer.</span>');
+  print(' ');
+  let greeted = false;
+  new IntersectionObserver((entries, obs) => {
+    if (entries[0].isIntersecting && !greeted) { greeted = true; obs.disconnect(); setTimeout(() => run('GET /zaineb'), 400); }
+  }, { threshold: 0.4 }).observe(term);
 </script>
 
 </body>
